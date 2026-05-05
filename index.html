@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExploreNesia - Temukan Destinasi Wisata Impianmu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div id="home-page" class="page active">
+  <nav class="navbar">
+    <div class="logo">ExploreNesia</div>
+    <nav>
+      <a onclick="showPage('home-page')">Home</a>
+      <a onclick="showPage('wisata-page'); initWisata()">Wisata</a>
+      <a onclick="showPage('kategori-page')">Kategori</a>
+      <a onclick="showPage('fav-page'); renderFavorites()">Favorite</a>
+      <a onclick="showPage('contact-page')">Contact</a>
+    </nav>
+    <div class="nav-auth" id="nav-auth">
+      <button class="btn-login" onclick="showPage('login-admin-page')">Login Admin</button>
+      <button class="btn-signin" onclick="showPage('signin-page')">Sign In</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-search">
+        <input id="hero-search-input" type="text" placeholder="Search for your travel destination....." autocomplete="off">
+        <button class="btn-search" onclick="heroSearch()">🔍 Search</button>
+      </div>
+      <h1>Temukan Destinasi Wisata<br>Impianmu</h1>
+      <p>Jelajahi berbagai tempat wisata menarik di Indonesia</p>
+      <button class="btn-jelajahi" onclick="showPage('wisata-page'); initWisata()">Jelajahi Sekarang</button>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== WISATA PAGE ==================== -->
+<div id="wisata-page" class="page">
+  <nav class="navbar">
+    <div class="logo">ExploreNesia</div>
+    <nav>
+      <a onclick="showPage('home-page')">Home</a>
+      <a onclick="showPage('wisata-page'); initWisata()">Wisata</a>
+      <a onclick="showPage('kategori-page')">Kategori</a>
+      <a onclick="showPage('fav-page'); renderFavorites()">Favorite</a>
+      <a onclick="showPage('contact-page')">Contact</a>
+    </nav>
+    <div class="nav-auth" id="nav-auth-wisata">
+      <button class="btn-login" onclick="showPage('login-admin-page')">Login Admin</button>
+      <button class="btn-signin" onclick="showPage('signin-page')">Sign In</button>
+    </div>
+  </nav>
+  <div class="page-header">
+    <button class="btn-back" onclick="showPage('home-page')">← Back</button>
+    <h1 class="page-title">Wisata Populer</h1>
+  </div>
+  <div class="cards-section" style="padding-top:0">
+    <div class="cards-grid-3" id="all-wisata-grid"></div>
+  </div>
+</div>
+
+<!-- ==================== SEARCH PAGE ==================== -->
+<div id="search-page" class="page">
+  <nav class="navbar">
+    <div class="logo">ExploreNesia</div>
+    <nav>
+      <a onclick="showPage('home-page')">Home</a>
+      <a onclick="showPage('wisata-page'); initWisata()">Wisata</a>
+      <a onclick="showPage('kategori-page')">Kategori</a>
+      <a onclick="showPage('fav-page'); renderFavorites()">Favorite</a>
+      <a onclick="showPage('contact-page')">Contact</a>
+    </nav>
+    <div class="nav-auth" id="nav-auth-search">
+      <button class="btn-login" onclick="showPage('login-admin-page')">Login Admin</button>
+      <button class="btn-signin" onclick="showPage('signin-page')">Sign In</button>
+    </div>
+  </nav>
+  <div class="page-header">
+    <button class="btn-back" onclick="showPage('home-page')">← Back</button>
+    <h1 class="page-title">Halaman Search</h1>
+  </div>
+  <div class="search-page" style="padding-top:0">
+    <div class="search-bar-row">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="All" onclick="setFilter('All')">All</button>
+        <button class="filter-tab" data-filter="Alam" onclick="setFilter('Alam')">Alam</button>
+        <button class="filter-tab" data-filter="Pantai" onclick="setFilter('Pantai')">Pantai</button>
+        <button class="filter-tab" data-filter="Kuliner" onclick="setFilter('Kuliner')">Kuliner</button>
+        <button class="filter-tab" data-filter="Budaya" onclick="setFilter('Budaya')">Budaya</button>
+      </div>
+      <div class="search-input-group">
+        <input id="search-input" type="text" placeholder="Search for your travel destination.....">
+        <button onclick="filterAndRenderSearch()">🔍 Search</button>
+      </div>
+    </div>
+    <div class="cards-grid" id="search-results-grid"></div>
+  </div>
+</div>
+
+<!-- ==================== KATEGORI PAGE ==================== -->
+<div id="kategori-page" class="page">
+  <nav class="navbar">
+    <div class="logo">ExploreNesia</div>
+    <nav>
+      <a onclick="showPage('home-page')">Home</a>
+      <a onclick="showPage('wisata-page'); initWisata()">Wisata</a>
+      <a onclick="showPage('kategori-page')">Kategori</a>
+      <a onclick="showPage('fav-page'); renderFavorites()">Favorite</a>
+      <a onclick="showPage('contact-page')">Contact</a>
+    </nav>
+    <div class="nav-auth" id="nav-auth-kategori">
+      <button class="btn-login" onclick="showPage('login-admin-page')">Login Admin</button>
+      <button class="btn-signin" onclick="showPage('signin-page')">Sign In</button>
+    </div>
+  </nav>
+  <div class="page-header">
+    <button class="btn-back" onclick="showPage('home-page')">← Back</button>
+    <h1 class="page-title">Kategori Wisata</h1>
+  </div>
+  <div class="kategori-grid">
+    <div class="kategori-card" onclick="openKategori('Alam')">
+      <span class="kat-icon">⛰️</span><span>Alam</span>
+    </div>
+    <div class="kategori-card" onclick="openKategori('Pantai')">
+      <span class="kat-icon">🏖️</span><span>Pantai</span>
+    </div>
+    <div class="kategori-card" onclick="openKategori('Budaya')">
+      <span class="kat-icon">🎭</span><span>Budaya</span>
+    </div>
+    <div class="kategori-card" onclick="openKategori('Kuliner')">
+      <span class="kat-icon">🍜</span><span>Kuliner</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FAVORITE PAGE ==================== -->
+<div id="fav-page" class="page">
+  <nav class="navbar">
+    <div class="logo">ExploreNesia</div>
+    <nav>
+      <a onclick="showPage('home-page')">Home</a>
+      <a onclick="showPage('wisata-page'); initWisata()">Wisata</a>
+      <a onclick="showPage('kategori-page')">Kategori</a>
+      <a onclick="showPage('fav-page'); renderFavorites()">Favorite</a>
+      <a onclick="showPage('contact-page')">Contact</a>
+    </nav>
+    <div class="nav-auth" id="nav-auth-fav">
+      <button class="btn-login" onclick="showPage('login-admin-page')">Login Admin</button>
+      <button class="btn-signin" onclick="showPage('signin-page')">Sign In</button>
+    </div>
+  </nav>
+  <div class="page-header">
+    <button class="btn-back" onclick="showPage('home-page')">← Back</button>
+    <h1 class="page-title">Wisata Favorite</h1>
+  </div>
+  <div class="cards-section" style="padding-top:0">
+    <div class="cards-grid-fav" id="fav-grid"></div>
+    <div id="fav-empty-msg" class="fav-empty" style="display:none">Belum ada favorite</div>
+  </div>
+</div>
+
+<!-- ==================== CONTACT PAGE ==================== -->
+<div id="contact-page" class="page">
+  <nav class="navbar">
+    <div class="logo">ExploreNesia</div>
+    <nav>
+      <a onclick="showPage('home-page')">Home</a>
+      <a onclick="showPage('wisata-page'); initWisata()">Wisata</a>
+      <a onclick="showPage('kategori-page')">Kategori</a>
+      <a onclick="showPage('fav-page'); renderFavorites()">Favorite</a>
+      <a onclick="showPage('contact-page')">Contact</a>
+    </nav>
+    <div class="nav-auth" id="nav-auth-contact">
+      <button class="btn-login" onclick="showPage('login-admin-page')">Login Admin</button>
+      <button class="btn-signin" onclick="showPage('signin-page')">Sign In</button>
+    </div>
+  </nav>
+  <div class="page-header">
+    <button class="btn-back" onclick="showPage('home-page')">← Back</button>
+    <h1 class="page-title">Contact Us</h1>
+  </div>
+  <div class="contact-page" style="background:transparent">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>Contact Us</h2>
+        <p><strong>Email :</strong></p>
+        <span>Example@gmail.com</span>
+        <p><strong>Phone :</strong></p>
+        <span>+6282 4032 567</span>
+        <p><strong>Our Office :</strong></p>
+        <span>2443 Dak Ridge Omaha, QA 45065</span>
+        <p><strong>Follow Us :</strong></p>
+        <div class="social-icons">
+          <div class="social-icon">📸</div>
+          <div class="social-icon">📘</div>
+          <div class="social-icon">🐦</div>
+        </div>
+      </div>
+      <div class="contact-form-card">
+        <label class="contact-label">Name</label>
+        <input class="contact-input" id="contact-name" type="text" placeholder="Your name">
+        <label class="contact-label">Email</label>
+        <input class="contact-input" id="contact-email" type="email" placeholder="example@gmail.com">
+        <label class="contact-label">Message</label>
+        <textarea class="contact-textarea" id="contact-msg" placeholder="Write here..."></textarea>
+        <div style="text-align:right">
+          <button class="btn-submit" style="display:inline-block;margin:0" onclick="submitContact()">Submit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DETAIL PAGE ==================== -->
+<div id="detail-page" class="page">
+  <div class="detail-page">
+    <div class="detail-page-label">Halaman Detail</div>
+    <div class="detail-hero">
+      <img id="detail-hero-img" src="" alt="">
+      <div class="detail-hero-overlay"></div>
+      <div class="detail-hero-btns">
+        <button class="detail-btn-back" onclick="goBack()">← Back</button>
+        <button class="detail-btn-save" id="btn-saved" onclick="toggleSave()">🤍 Saved</button>
+      </div>
+      <div class="detail-hero-center">
+        <h2 id="detail-name"></h2>
+        <div id="detail-country"></div>
+      </div>
+    </div>
+    <div class="detail-meta-bar">
+      <span class="dmb-rating">⭐ <strong id="detail-rating-num"></strong></span>
+      <span class="dmb-sep">|</span>
+      <span class="dmb-loc">📍 <span id="detail-location-text"></span></span>
+    </div>
+    <div class="detail-body">
+      <div class="detail-section">
+        <div class="detail-section-title">About</div>
+        <div class="about-text" id="detail-desc"></div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">Gallery</div>
+        <div class="gallery-grid" id="detail-gallery"></div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">Rating & Review</div>
+        <div class="rating-stars-input" id="rating-stars-input"></div>
+        <div class="review-box">
+          <textarea class="review-textarea-box" id="detail-review-text" placeholder="Write here..."></textarea>
+          <div class="submit-center">
+            <button class="btn-submit-review" onclick="submitDetailReview()">Submit</button>
+          </div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">Traveler Review</div>
+        <div class="traveler-reviews" id="traveler-reviews"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SIGN IN PAGE ==================== -->
+<div id="signin-page" class="page">
+  <div class="page-header" style="padding:20px 40px 0">
+    <button class="btn-back" onclick="showPage('home-page')">← Back</button>
+    <h1 class="page-title">Sign In</h1>
+  </div>
+  <div class="auth-page" style="padding-top:20px">
+    <div id="signin-success" class="success-banner">
+      ✅ Anda berhasil login! Selamat datang di ExploreNesia 🎉
+    </div>
+    <div class="auth-card">
+      <h2>Sign In</h2>
+      <div class="auth-sub">Please login to continue</div>
+      <div class="social-btns">
+        <button class="btn-social">🌐 Sign in with Google</button>
+        <button class="btn-social">📘 Sign in with Facebook</button>
+      </div>
+      <div class="auth-divider">Or Sign in with your email address</div>
+      <div class="form-group">
+        <label>Name</label>
+        <input class="auth-input" id="signin-name" type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input class="auth-input" id="signin-email" type="email" placeholder="example@gmail.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input class="auth-input" id="signin-pass" type="password" placeholder="••••••••">
+      </div>
+      <button class="btn-auth" onclick="submitSignIn()">Sign in</button>
+      <div class="auth-switch">Don't have an account? <a onclick="showPage('signup-page')">Sign up</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SIGN UP PAGE ==================== -->
+<div id="signup-page" class="page">
+  <div class="page-header" style="padding:20px 40px 0">
+    <button class="btn-back" onclick="showPage('home-page')">← Back</button>
+    <h1 class="page-title">Sign Up</h1>
+  </div>
+  <div class="auth-page" style="padding-top:20px">
+    <div id="signup-success" class="success-banner">
+      ✅ Akun berhasil dibuat! Selamat datang di ExploreNesia 🎉
+    </div>
+    <div class="auth-card">
+      <h2>Create Account</h2>
+      <div class="auth-sub">Join ExploreNesia today!</div>
+      <div class="social-btns">
+        <button class="btn-social">🌐 Sign up with Google</button>
+        <button class="btn-social">📘 Sign up with Facebook</button>
+      </div>
+      <div class="auth-divider">Or Sign up with your email address</div>
+      <div class="form-group">
+        <label>Name</label>
+        <input class="auth-input" id="signup-name" type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input class="auth-input" id="signup-email" type="email" placeholder="example@gmail.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input class="auth-input" id="signup-pass" type="password" placeholder="••••••••">
+      </div>
+      <button class="btn-auth" onclick="submitSignUp()">Sign up</button>
+      <div class="auth-switch">Already have an account? <a onclick="showPage('signin-page')">Sign in</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== LOGIN ADMIN PAGE ==================== -->
+<div id="login-admin-page" class="page">
+  <div class="page-header" style="padding:20px 40px 0">
+    <button class="btn-back" onclick="showPage('home-page')">← Back</button>
+    <h1 class="page-title">Login Admin</h1>
+  </div>
+  <div class="auth-page" style="padding-top:20px">
+    <div class="auth-card" style="max-width:460px">
+      <h2>Selamat Datang</h2>
+      <div class="auth-sub">Please login to continue</div>
+      <div class="form-group">
+        <label>Nama</label>
+        <input class="auth-input" id="admin-name" type="text" placeholder="Masukkan nama" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input class="auth-input" id="admin-pass" type="password" placeholder="Masukkan password" autocomplete="off">
+      </div>
+      <p style="font-size:0.78rem;color:#888;margin-bottom:8px;text-align:center;">* Gunakan password: <strong>admin12345</strong></p>
+      <button class="btn-auth" onclick="submitAdminLogin()">Login</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ADMIN PAGE ==================== -->
+<div id="admin-page" class="page">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="sidebar-item active" data-section="admin-dashboard" onclick="showAdminSection('admin-dashboard')">
+        <span class="si-icon">🏠</span> Dashboard
+      </div>
+      <div class="sidebar-item" data-section="admin-kelola-wisata" onclick="showAdminSection('admin-kelola-wisata')">
+        <span class="si-icon">🗺️</span> Kelola Wisata
+      </div>
+      <div class="sidebar-item" data-section="admin-kelola-review" onclick="showAdminSection('admin-kelola-review')">
+        <span class="si-icon">✏️</span> Kelola Review
+      </div>
+      <div class="sidebar-item" data-section="admin-kelola-user" onclick="showAdminSection('admin-kelola-user')">
+        <span class="si-icon">👤</span> Kelola User
+      </div>
+      <div class="sidebar-item" data-section="admin-pesan-kontak" onclick="showAdminSection('admin-pesan-kontak')">
+        <span class="si-icon">📩</span> Pesan Kontak
+      </div>
+      <div class="sidebar-item" style="margin-top:40px" onclick="showPage('home-page')">
+        <span class="si-icon">🚪</span> Keluar
+      </div>
+    </aside>
+    <div class="admin-content">
+      <div class="admin-topbar">
+        <h2 id="admin-section-title">Dashboard</h2>
+        <div class="admin-user">
+          Admin
+          <div class="admin-avatar">👤</div>
+        </div>
+      </div>
+      <div class="admin-main">
+
+        <div id="admin-dashboard" class="admin-section">
+          <div class="stats-grid">
+            <div class="stat-card blue">
+              <div class="stat-label">Total Wisata</div>
+              <div class="stat-number" id="stat-wisata">0</div>
+            </div>
+            <div class="stat-card green">
+              <div class="stat-label">Total Pengguna</div>
+              <div class="stat-number" id="stat-users">0</div>
+            </div>
+            <div class="stat-card orange">
+              <div class="stat-label">Total Review</div>
+              <div class="stat-number" id="stat-reviews">0</div>
+            </div>
+            <div class="stat-card red">
+              <div class="stat-label">Pesan Baru</div>
+              <div class="stat-number" id="stat-pesan">0</div>
+            </div>
+          </div>
+          <div class="admin-table-section">
+            <div class="admin-table-header">
+              <h3>Last Tourist Spot</h3>
+              <button class="btn-add-wisata" onclick="showAdminSection('admin-kelola-wisata'); openAddWisata()">+ Tambah Wisata</button>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Photo</th><th>Nama Wisata</th><th>Kategori</th><th>Rating</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="last-wisata-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="admin-kelola-wisata" class="admin-section" style="display:none">
+          <div class="admin-table-section">
+            <div class="admin-table-header">
+              <h3>Kelola Wisata</h3>
+              <button class="btn-add-wisata" onclick="openAddWisata()">+ Tambah Wisata</button>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Photo</th><th>Nama Wisata</th><th>Lokasi</th><th>Kategori</th><th>Rating</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="kelola-wisata-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="admin-kelola-review" class="admin-section" style="display:none">
+          <div class="admin-table-section">
+            <div class="admin-table-header"><h3>Kelola Review</h3></div>
+            <div class="review-list" id="kelola-review-list"></div>
+          </div>
+        </div>
+
+        <div id="admin-kelola-user" class="admin-section" style="display:none">
+          <div class="admin-table-section">
+            <div class="admin-table-header"><h3>Kelola User</h3></div>
+            <table>
+              <thead><tr><th>Nama</th><th>Email</th><th>Actions</th></tr></thead>
+              <tbody id="kelola-user-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="admin-pesan-kontak" class="admin-section" style="display:none">
+          <div class="admin-table-section">
+            <div class="admin-table-header"><h3>Pesan Kontak</h3></div>
+            <table>
+              <thead><tr><th>Nama & Email</th><th>Pesan</th><th>Actions</th></tr></thead>
+              <tbody id="pesan-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL ==================== -->
+<div class="modal-overlay" id="modal-wisata">
+  <div class="modal">
+    <h3 id="modal-wisata-title">Tambah Wisata</h3>
+    <label style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:4px">Nama Wisata *</label>
+    <input class="modal-input" id="input-wisata-name" type="text" placeholder="Contoh: Raja Ampat">
+    <label style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:4px">Lokasi *</label>
+    <input class="modal-input" id="input-wisata-location" type="text" placeholder="Contoh: Papua Barat Daya">
+    <label style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:4px">Kategori</label>
+    <select class="modal-select" id="input-wisata-category">
+      <option value="Alam">Alam</option>
+      <option value="Pantai">Pantai</option>
+      <option value="Budaya">Budaya</option>
+      <option value="Kuliner">Kuliner</option>
+    </select>
+    <label style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:4px">Rating (0-5)</label>
+    <input class="modal-input" id="input-wisata-rating" type="number" step="0.1" min="0" max="5" placeholder="4.8">
+    <label style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:4px">URL Foto</label>
+    <input class="modal-input" id="input-wisata-img" type="text" placeholder="https://...">
+    <label style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:4px">Deskripsi</label>
+    <textarea class="modal-input" id="input-wisata-desc" rows="3" placeholder="Deskripsi wisata..."></textarea>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('modal-wisata')">Batal</button>
+      <button class="btn-save" onclick="saveWisata()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  function showAdminSection(section) {
+    document.querySelectorAll('.admin-section').forEach(s => s.style.display = 'none');
+    const el = document.getElementById(section);
+    if (el) el.style.display = 'block';
+    document.querySelectorAll('.sidebar-item').forEach(item => {
+      item.classList.toggle('active', item.dataset.section === section);
+    });
+    const titles = {
+      'admin-dashboard':      'Dashboard',
+      'admin-kelola-wisata':  'Kelola Wisata',
+      'admin-kelola-review':  'Kelola Review',
+      'admin-kelola-user':    'Kelola User',
+      'admin-pesan-kontak':   'Pesan Kontak'
+    };
+    const titleEl = document.getElementById('admin-section-title');
+    if (titleEl) titleEl.textContent = titles[section] || 'Dashboard';
+    if (section === 'admin-dashboard')      renderAdminDashboard();
+    if (section === 'admin-kelola-wisata')  renderKelolaWisata();
+    if (section === 'admin-kelola-review')  renderKelolaReview();
+    if (section === 'admin-kelola-user')    renderKelolaUser();
+    if (section === 'admin-pesan-kontak')   renderPesanKontak();
+  }
+</script>
+</body>
+</html>
